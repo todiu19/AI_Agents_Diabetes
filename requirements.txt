@@ -1,0 +1,14 @@
+numpy>=2.2,<3
+pandas>=2.2,<4
+scikit-learn>=1.8,<2
+joblib>=1.4
+torch>=2.9
+neo4j>=5.26,<7
+streamlit>=1.45,<2
+requests>=2.32,<3
+python-dotenv>=1,<2
+beautifulsoup4>=4.12,<5
+pypdf>=5,<8
+nbformat>=5,<6
+matplotlib>=3.10,<4
+ipykernel>=6,<8

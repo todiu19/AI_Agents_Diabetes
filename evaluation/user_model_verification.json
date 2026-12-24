@@ -1,0 +1,93 @@
+{
+  "main_model": "A03 PyTorch MLP",
+  "best_epoch": 17,
+  "test_rows": 7500,
+  "matches_linked_metadata": true,
+  "metrics": {
+    "Accuracy": 0.8573333333333333,
+    "BalancedAccuracy": 0.7695768072540163,
+    "MacroF1": 0.7141370404885383,
+    "WeightedF1": 0.8599582701918966,
+    "MacroROC_AUC_OVR": 0.9453751090611536,
+    "LogLoss": 0.3302018970432333
+  },
+  "retrained": false,
+  "data_sha256": "131438e6c7001ea2b2ff91042d55bcbb51967d5744b7dcb8d5425183565b3f05",
+  "checkpoint_sha256": "e67154eeb7a3ac033d6873f460578e96c2d8ed3b773bbff8100e42615005ba10",
+  "test_row_indices_sha256": "1f266bd32da50201f7ee8c7723eee999d531c808e84c4fbdfba255c05c84af04",
+  "saved_report_matches_checkpoint": false,
+  "maximum_score_difference_to_saved_report": 0.42527371635551453,
+  "report_note": "Metric khớp metadata; bảng score test đang có có thể thuộc checkpoint trước. Không dùng bảng đó làm score của checkpoint hiện tại.",
+  "preprocessing_parity": {
+    "rows": 50000,
+    "maximum_difference": 0.0,
+    "source": "uploaded user preprocessor.joblib sklearn 1.9.0",
+    "loaded_for_export_in_sklearn": "1.9.1",
+    "changed_fields": [
+      "source_sklearn_version",
+      "source_joblib_sha256"
+    ],
+    "refitted": false
+  },
+  "unit_and_ui_tests": 15,
+  "qwen_live": false,
+  "neo4j_live": false,
+  "model_example": {
+    "predicted_class": "Moderate",
+    "scores": {
+      "Low": 0.00026318986783735454,
+      "Moderate": 0.5330182909965515,
+      "High": 0.46671849489212036
+    },
+    "model": "A03 PyTorch MLP",
+    "values": {
+      "Age": 32.0,
+      "BMI": 19.8,
+      "Blood_Glucose": 88.4,
+      "HbA1c": 10.4,
+      "Fasting_Blood_Sugar": 149.5,
+      "Insulin_Level": 27.4,
+      "Blood_Pressure_Systolic": 94.0,
+      "Blood_Pressure_Diastolic": 61.0,
+      "Sleep_Hours": 7.9,
+      "Exercise_Hours_Per_Week": 2.2,
+      "Gender": "Male",
+      "Physical_Activity_Level": "Moderate",
+      "Smoking_Status": "Former",
+      "Alcohol_Consumption": "Never",
+      "Family_History_Diabetes": "Yes",
+      "Sugar_Intake_Level": "Low"
+    },
+    "imputed_fields": [],
+    "outside_train_range": []
+  },
+  "sensitivity_top3": [
+    {
+      "field": "Age",
+      "value": 32.0,
+      "reference": 54.0,
+      "target_class": "Moderate",
+      "original_score": 0.5330182909965515,
+      "reference_score": 0.2608783543109894,
+      "score_change": 0.27213993668556213
+    },
+    {
+      "field": "BMI",
+      "value": 19.8,
+      "reference": 30.1,
+      "target_class": "Moderate",
+      "original_score": 0.5330182909965515,
+      "reference_score": 0.31094303727149963,
+      "score_change": 0.22207525372505188
+    },
+    {
+      "field": "Blood_Pressure_Systolic",
+      "value": 94.0,
+      "reference": 140.0,
+      "target_class": "Moderate",
+      "original_score": 0.5330182909965515,
+      "reference_score": 0.3692319393157959,
+      "score_change": 0.16378635168075562
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "main_model": {
+    "assignment": "A03",
+    "kind": "PyTorch RiskMLP",
+    "configuration": "Sqrt class weights",
+    "selection": "User-supplied A03 checkpoint, best validation epoch 17; no retraining in project",
+    "features": 16,
+    "transformed_dimensions": 27,
+    "architecture": [
+      27,
+      64,
+      32,
+      16,
+      8,
+      3
+    ],
+    "dropout": 0.15,
+    "parameters": 4563,
+    "classes": [
+      "Low",
+      "Moderate",
+      "High"
+    ],
+    "test_metrics": {
+      "Accuracy": 0.8573333333333333,
+      "BalancedAccuracy": 0.7695768072540163,
+      "MacroF1": 0.7141370404885383,
+      "WeightedF1": 0.8599582701918966,
+      "MacroROC_AUC_OVR": 0.9453751090611536,
+      "LogLoss": 0.3302018940448761
+    },
+    "best_epoch": 17
+  },
+  "inputs": [
+    {
+      "name": "A01_Pima_notebook_deploy.zip",
+      "sha256": "00be32d0685e8f7fd5a98d29ce61c1bd71775c87e7b4f1e04ad01bd5c183c101"
+    },
+    {
+      "name": "A02_Pima_notebook_deploy.zip",
+      "sha256": "f8f510b1535ce13fc2cb29f543118b44e334b7876df294ea4825a72800f35e94"
+    },
+    {
+      "name": "A03_Diabetes_50000_notebook_deploy.zip",
+      "sha256": "d5bc37c04254efa7ec84eb711e9a50250f21f7148598573f198173ca277e6a70"
+    },
+    {
+      "name": "A04_Arrow_Protobuf_patch.zip",
+      "sha256": "dbad34f2c5c92c4a2451a06512aeba8f71b7e2a3f82093bbcfd4e6f38b43a33b"
+    },
+    {
+      "name": "A04_CNN_Python314_full.zip",
+      "sha256": "1512007b0dde353e92be3eb0e2e18b21122052d1d30a67a0e9d695ab2ed1cd39"
+    },
+    {
+      "name": "A05_CNN_Improved_Python314_full.zip",
+      "sha256": "39d05b7a143a96aeaf4cf49d92ae37cfafc4b96a4de8f43b7d483bfd20b40841"
+    },
+    {
+      "name": "A06_RNN_LSTM_Gold_Tesla_Py314.zip",
+      "sha256": "d7b702f68652a54d8d8be617fee9ee1497ddda2745ef2d48d964d6919d3875ab"
+    },
+    {
+      "name": "A05_Link_A04_patch.zip",
+      "sha256": "74b9b0e8b88b2bd68652f4f1b15c3c2211ffae78bf5066f69ba11daee0f4ca6a"
+    },
+    {
+      "name": "KG_RAG_Diabetes_Neo4j_Full.zip",
+      "sha256": "30a16c4d2a41b3976ce5c38f7ad92b6f3e8f04fcf321557c723657384359d262"
+    }
+  ],
+  "patches": [
+    "Standalone assistant.py version 4 replaces assistant from KG ZIP.",
+    "2026-11-23: main inference migrated from A05 CNN to frozen A03 MLP.",
+    "A03 weights, metadata and source joblib copied byte-for-byte. Runtime uses exported fitted numeric statistics, categorical modes and one-hot order; no refit.",
+    "2026-11-23: chat + per-turn right evidence panel, confirmed profile context, separate High-score sensitivity; checkpoint unchanged.",
+    "Linked layout: A03 model class/checkpoint/preprocessor stats loaded from A03_ROOT; KG modules imported from KG_RAG_ROOT. No models/ or kg_rag/ copies inside project.",
+    "2026-11-23: Registered the user-supplied models.zip (A03 best epoch 17). Fitted statistics numerically unchanged; JSON provenance updated to user joblib hash/sklearn 1.9.0. No retraining.",
+    "RL deployment: Supervisor executes actions chosen by RoutingPolicy; multi-step lookup/predict/rag and explain/rag. A03 user epoch 17 and KG links unchanged."
+  ],
+  "scope": {
+    "A01_A02": "Pima binary classification course results",
+    "A03": "Main MLP inference and train-fitted preprocessing",
+    "A04": "Conv1D comparison",
+    "A05": "CNN course comparison only; no active CNN inference",
+    "A06": "Gold/Tesla time-series course results",
+    "Agent02": "Offline multi-step Q-learning routing policy deployed in Supervisor; human-defined workflow reward, not medical decisions."
+  },
+  "frozen_model_checksums": {
+    "risk_mlp.pt": "e67154eeb7a3ac033d6873f460578e96c2d8ed3b773bbff8100e42615005ba10",
+    "metadata.json": "506e38fddf71e2587bf1aff7a614deece47223764759b9f487e33d4cd371ead1",
+    "preprocessor.joblib": "bc3e6792102a9c2cb7a5920177b76f71373ffe0ff67958cfc2b78d01e70483dd",
+    "preprocessor_state.json": "14ee587c5b018b10452edb07d2bb06a877ce165b5196057a2f1ddbb804d2b86e"
+  },
+  "linked_layout": {
+    "A03_ROOT": "../../A03_Diabetes_50000",
+    "KG_RAG_ROOT": "../../KG_RAG_Neo4j",
+    "paths_relative_to": "project/Diabetes_MultiAgent",
+    "training": false,
+    "automatic_ingest": false,
+    "shared_patches": [
+      "A03/models/preprocessor_state.json: fitted statistics already exported; no refit",
+      "KG_RAG_Neo4j/assistant.py: optional personal_context input; existing retrieval and Qwen retained"
+    ]
+  },
+  "user_artifact_source": {
+    "filename": "models.zip",
+    "sha256": "b955931fa589257ce470d7be1ea4bddd5a35f4431f9eaa8227baea2716b2c543",
+    "python": "3.14.6",
+    "torch": "2.14.0",
+    "sklearn": "1.9.0"
+  },
+  "routing_policy": {
+    "file": "policy/routing_q.json",
+    "sha256": "1ed3325fc9b11bb90db1be55b67054f30cef1e15223ae26a570bba6add4b8f29",
+    "algorithm": "tabular Q-learning",
+    "states": 11,
+    "actions": 5,
+    "seed": 42,
+    "episodes": 6000,
+    "live_selection": "greedy argmax with prerequisite masks",
+    "online_learning": false,
+    "training_scope": "synthetic workflow completion; not clinical outcomes"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "original_sklearn_version": "1.8.0",
+  "rows_compared": 50000,
+  "all_raw_rows_exact_float32_parity": true,
+  "edge_case_rows": 3,
+  "maximum_absolute_difference": 0.0,
+  "no_refit": true
+}

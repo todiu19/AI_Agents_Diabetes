@@ -1,0 +1,21 @@
+{
+  "main_model": "A03 PyTorch MLP",
+  "best_epoch": 17,
+  "test_rows": 7500,
+  "matches_linked_metadata": true,
+  "metrics": {
+    "Accuracy": 0.8573333333333333,
+    "BalancedAccuracy": 0.7695768072540163,
+    "MacroF1": 0.7141370404885383,
+    "WeightedF1": 0.8599582701918966,
+    "MacroROC_AUC_OVR": 0.9453751090611534,
+    "LogLoss": 0.3302018974297985
+  },
+  "retrained": false,
+  "data_sha256": "131438e6c7001ea2b2ff91042d55bcbb51967d5744b7dcb8d5425183565b3f05",
+  "checkpoint_sha256": "e67154eeb7a3ac033d6873f460578e96c2d8ed3b773bbff8100e42615005ba10",
+  "test_row_indices_sha256": "1f266bd32da50201f7ee8c7723eee999d531c808e84c4fbdfba255c05c84af04",
+  "saved_report_matches_checkpoint": true,
+  "maximum_score_difference_to_saved_report": 1.751365661384341e-07,
+  "report_note": "Bảng score test khớp checkpoint."
+}

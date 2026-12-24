@@ -1,0 +1,17 @@
+{
+  "unit_tests": 12,
+  "streamlit_apptest": "passed",
+  "real_mlp_inference": true,
+  "tested": [
+    "chat request opens form without Neo4j",
+    "confirmation required",
+    "form submission replaces current profile",
+    "followup keeps current input values",
+    "separate High-class sensitivity",
+    "sources per response",
+    "prefilled update form",
+    "new chat clears profile"
+  ],
+  "rag_generation": "mocked in tests; live Qwen/Neo4j must be checked on demo machine",
+  "model_checkpoint_changed": false
+}

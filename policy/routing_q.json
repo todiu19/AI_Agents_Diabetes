@@ -1,0 +1,203 @@
+{
+  "format": "workflow-q-v1",
+  "seed": 42,
+  "episodes": 6000,
+  "alpha": 0.15,
+  "gamma": 0.9,
+  "epsilon_training": "max(0.05, 0.8 * 0.999**episode)",
+  "states": [
+    "knowledge_question",
+    "risk_request",
+    "needs_prediction",
+    "patient_lookup",
+    "patient_classify",
+    "sample_ready",
+    "confirmed_input",
+    "influence_ready",
+    "followup_ready",
+    "prediction_ready",
+    "explanation_ready"
+  ],
+  "actions": [
+    "open_form",
+    "lookup",
+    "predict",
+    "rag",
+    "explain"
+  ],
+  "q": [
+    [
+      -1.0495701690008328,
+      0.0,
+      0.0,
+      2.949999999999999,
+      0.0
+    ],
+    [
+      2.949999999999999,
+      0.0,
+      0.0,
+      -1.0493000920021702,
+      0.0
+    ],
+    [
+      2.949999999999999,
+      0.0,
+      0.0,
+      -1.0469781658507231,
+      0.0
+    ],
+    [
+      -1.025006643121359,
+      2.949999999999999,
+      0.0,
+      -1.028755646653155,
+      0.0
+    ],
+    [
+      -1.0419877024254713,
+      3.244499999999997,
+      0.0,
+      -1.0205960507310106,
+      0.0
+    ],
+    [
+      -1.0491765788260825,
+      0.0,
+      3.1049999999999978,
+      -1.0499480310708957,
+      0.0
+    ],
+    [
+      -1.0389103147757388,
+      0.0,
+      3.1049999999999978,
+      -1.0389103147757388,
+      0.0
+    ],
+    [
+      -1.0389103147757388,
+      0.0,
+      0.0,
+      -1.040573767559378,
+      3.1049999999999978
+    ],
+    [
+      -1.0093024923612601,
+      0.0,
+      0.0,
+      -1.0478167248271475,
+      3.1049999999999978
+    ],
+    [
+      -1.0499913033508326,
+      0.0,
+      0.0,
+      2.949999999999999,
+      -1.0499803999435608
+    ],
+    [
+      -1.0499999988587185,
+      0.0,
+      0.0,
+      2.949999999999999,
+      0.0
+    ]
+  ],
+  "reward": {
+    "successful_terminal": 2.95,
+    "successful_step": 0.45,
+    "wrong_task": -1.05,
+    "prerequisite_violation": -5.0
+  },
+  "training_mean_return_last_100": 2.895499999999999,
+  "scope": "Offline synthetic multi-step workflow MDP; not patient outcomes, not a learned medical policy.",
+  "deployment": "Supervisor selects greedy eligible action from this Q-table; no online exploration or learning.",
+  "completed_simulator_states": 11,
+  "total_simulator_states": 11,
+  "greedy_simulator_rollouts": [
+    {
+      "initial_state": "knowledge_question",
+      "actions": [
+        "rag"
+      ],
+      "completed_simulator_goal": true
+    },
+    {
+      "initial_state": "risk_request",
+      "actions": [
+        "open_form"
+      ],
+      "completed_simulator_goal": true
+    },
+    {
+      "initial_state": "needs_prediction",
+      "actions": [
+        "open_form"
+      ],
+      "completed_simulator_goal": true
+    },
+    {
+      "initial_state": "patient_lookup",
+      "actions": [
+        "lookup"
+      ],
+      "completed_simulator_goal": true
+    },
+    {
+      "initial_state": "patient_classify",
+      "actions": [
+        "lookup",
+        "predict",
+        "rag"
+      ],
+      "completed_simulator_goal": true
+    },
+    {
+      "initial_state": "sample_ready",
+      "actions": [
+        "predict",
+        "rag"
+      ],
+      "completed_simulator_goal": true
+    },
+    {
+      "initial_state": "confirmed_input",
+      "actions": [
+        "predict",
+        "rag"
+      ],
+      "completed_simulator_goal": true
+    },
+    {
+      "initial_state": "influence_ready",
+      "actions": [
+        "explain",
+        "rag"
+      ],
+      "completed_simulator_goal": true
+    },
+    {
+      "initial_state": "followup_ready",
+      "actions": [
+        "explain",
+        "rag"
+      ],
+      "completed_simulator_goal": true
+    },
+    {
+      "initial_state": "prediction_ready",
+      "actions": [
+        "rag"
+      ],
+      "completed_simulator_goal": true
+    },
+    {
+      "initial_state": "explanation_ready",
+      "actions": [
+        "rag"
+      ],
+      "completed_simulator_goal": true
+    }
+  ]
+}

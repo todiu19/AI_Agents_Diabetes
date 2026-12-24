@@ -1,0 +1,210 @@
+{
+  "python": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+  "unit_tests": 27,
+  "main_model_assignment": "A03 user-supplied epoch 17",
+  "retrained": false,
+  "model": "A03 PyTorch MLP frozen checkpoint",
+  "model_example": {
+    "predicted_class": "Moderate",
+    "scores": {
+      "Low": 0.00026318986783735454,
+      "Moderate": 0.5330182909965515,
+      "High": 0.46671849489212036
+    },
+    "model": "A03 PyTorch MLP",
+    "values": {
+      "Age": 32.0,
+      "BMI": 19.8,
+      "Blood_Glucose": 88.4,
+      "HbA1c": 10.4,
+      "Fasting_Blood_Sugar": 149.5,
+      "Insulin_Level": 27.4,
+      "Blood_Pressure_Systolic": 94.0,
+      "Blood_Pressure_Diastolic": 61.0,
+      "Sleep_Hours": 7.9,
+      "Exercise_Hours_Per_Week": 2.2,
+      "Gender": "Male",
+      "Physical_Activity_Level": "Moderate",
+      "Smoking_Status": "Former",
+      "Alcohol_Consumption": "Never",
+      "Family_History_Diabetes": "Yes",
+      "Sugar_Intake_Level": "Low"
+    },
+    "imputed_fields": [],
+    "outside_train_range": []
+  },
+  "real_neo4j_restore": {
+    "status": "already_present",
+    "sha256": "57b2b64510e78f6ee2d431ff5a3618cb6f27b7078937110b1df7e7e376d45b72"
+  },
+  "real_neo4j_vector_index_and_exact": true,
+  "real_patient_model_workflow": true,
+  "real_sensitivity": [
+    {
+      "field": "Age",
+      "value": 32.0,
+      "reference": 54.0,
+      "target_class": "Moderate",
+      "original_score": 0.5330182909965515,
+      "reference_score": 0.2608783543109894,
+      "score_change": 0.27213993668556213
+    },
+    {
+      "field": "BMI",
+      "value": 19.8,
+      "reference": 30.1,
+      "target_class": "Moderate",
+      "original_score": 0.5330182909965515,
+      "reference_score": 0.31094303727149963,
+      "score_change": 0.22207525372505188
+    },
+    {
+      "field": "Blood_Pressure_Systolic",
+      "value": 94.0,
+      "reference": 140.0,
+      "target_class": "Moderate",
+      "original_score": 0.5330182909965515,
+      "reference_score": 0.3692319393157959,
+      "score_change": 0.16378635168075562
+    },
+    {
+      "field": "Blood_Pressure_Diastolic",
+      "value": 61.0,
+      "reference": 90.0,
+      "target_class": "Moderate",
+      "original_score": 0.5330182909965515,
+      "reference_score": 0.430778443813324,
+      "score_change": 0.10223984718322754
+    },
+    {
+      "field": "Fasting_Blood_Sugar",
+      "value": 149.5,
+      "reference": 142.8,
+      "target_class": "Moderate",
+      "original_score": 0.5330182909965515,
+      "reference_score": 0.5751508474349976,
+      "score_change": -0.042132556438446045
+    },
+    {
+      "field": "Sleep_Hours",
+      "value": 7.9,
+      "reference": 6.5,
+      "target_class": "Moderate",
+      "original_score": 0.5330182909965515,
+      "reference_score": 0.5015230178833008,
+      "score_change": 0.03149527311325073
+    },
+    {
+      "field": "Blood_Glucose",
+      "value": 88.4,
+      "reference": 159.9,
+      "target_class": "Moderate",
+      "original_score": 0.5330182909965515,
+      "reference_score": 0.5496013760566711,
+      "score_change": -0.01658308506011963
+    },
+    {
+      "field": "HbA1c",
+      "value": 10.4,
+      "reference": 8.5,
+      "target_class": "Moderate",
+      "original_score": 0.5330182909965515,
+      "reference_score": 0.5259050130844116,
+      "score_change": 0.007113277912139893
+    },
+    {
+      "field": "Insulin_Level",
+      "value": 27.4,
+      "reference": 23.4,
+      "target_class": "Moderate",
+      "original_score": 0.5330182909965515,
+      "reference_score": 0.5288938283920288,
+      "score_change": 0.004124462604522705
+    },
+    {
+      "field": "Exercise_Hours_Per_Week",
+      "value": 2.2,
+      "reference": 5.0,
+      "target_class": "Moderate",
+      "original_score": 0.5330182909965515,
+      "reference_score": 0.5371031165122986,
+      "score_change": -0.00408482551574707
+    }
+  ],
+  "ui_form_render": true,
+  "qwen_live_test": false,
+  "query_embedding_live_test": false,
+  "rag_test_method": "Uses stored embedding as query vector; generation replay. Real Neo4j and MLP inference.",
+  "limitations": [
+    "No live Qwen/embeddinggemma run in this project test.",
+    "Clinical external validation and unit verification pending.",
+    "Course test metrics reused with provenance; not remeasured on a new test cohort.",
+    "Notebook cells executed with IPython; Jupyter network transport blocked in verification environment. Native macOS Jupyter kernel not tested."
+  ],
+  "ui_confirmation_enforced": true,
+  "a03_full_test_parity": {
+    "main_model": "A03 PyTorch MLP",
+    "test_rows": 7500,
+    "same_predictions_as_a03": true,
+    "maximum_score_difference": 2.9798889134013962e-08,
+    "metrics": {
+      "Accuracy": 0.8536,
+      "BalancedAccuracy": 0.7669494386870407,
+      "MacroF1": 0.7100740524293533
+    },
+    "retrained": false,
+    "data_sha256": "131438e6c7001ea2b2ff91042d55bcbb51967d5744b7dcb8d5425183565b3f05"
+  },
+  "preprocessing_portability": {
+    "original_sklearn_version": "1.8.0",
+    "rows_compared": 50000,
+    "all_raw_rows_exact_float32_parity": true,
+    "edge_case_rows": 3,
+    "maximum_absolute_difference": 0.0,
+    "no_refit": true
+  },
+  "notebook_offline_run_all": true,
+  "test_date": "2026-11-23",
+  "notebook_execution_method": "17 code cells executed sequentially by IPython in a single Python 3.14 namespace; RUN_CONNECTED=False, RUN_MODEL=True. Jupyter socket transport is blocked in test environment; no native macOS kernel test.",
+  "ui_chat_profile_apptest": true,
+  "test_suite_total": 28,
+  "chat_ui_rag_generation": "Mocked; MLP inference real. Live Neo4j/Qwen not rechecked for this UI update.",
+  "linked_layout": {
+    "layout": "Final/project/Diabetes_MultiAgent + Final/A03_Diabetes_50000 + Final/KG_RAG_Neo4j",
+    "unit_tests": 14,
+    "ui_apptest": true,
+    "tests_total": 15,
+    "notebook_code_cells": 17,
+    "notebook_offline_execution": "IPython sequential, RUN_MODEL=True, RUN_CONNECTED=False",
+    "external_model_class": "A03/risk_support.py:RiskMLP",
+    "external_checkpoint": "A03/models/risk_mlp.pt",
+    "external_fitted_stats": "A03/models/preprocessor_state.json",
+    "external_kg_modules": [
+      "graph_store.py",
+      "embedding.py",
+      "retrieval.py",
+      "assistant.py",
+      "config.py"
+    ],
+    "local_model_copy": false,
+    "local_kg_copy": false,
+    "checkpoint_unchanged": true,
+    "test_predictions_match_a03": true,
+    "heldout_rows": 7500,
+    "max_score_difference": 2.9798889134013962e-08,
+    "terminal_cwd_independent": true,
+    "cross_assignment_import_guard_tested": true,
+    "retrained": false,
+    "kb_rebuilt": false,
+    "live_qwen": false,
+    "live_neo4j_for_link_change": false,
+    "rag_ui_test": "mocked; real MLP inference"
+  },
+  "checkpoint_source": "uploaded models.zip",
+  "user_model_reverified": true,
+  "historical_integration_note": "Neo4j integration checks from earlier version are retained as history; no live Neo4j/Qwen run during this model replacement.",
+  "rl_controls_live_dispatch": true,
+  "rl_policy_sha256": "1ed3325fc9b11bb90db1be55b67054f30cef1e15223ae26a570bba6add4b8f29",
+  "rl_evaluation": "Offline MDP synthetic reward; routing deployed in web; no online updates.",
+  "rl_deployment_details": "evaluation/rl_deployment_verification.json"
+}

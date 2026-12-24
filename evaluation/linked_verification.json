@@ -1,0 +1,19 @@
+{
+  "layout": "Final/project/Diabetes_MultiAgent with sibling assignments",
+  "checkpoint_source": "user models.zip epoch 17",
+  "model_unchanged": true,
+  "tests": 15,
+  "no_local_models_folder": true,
+  "no_local_kg_folder": true,
+  "test_metrics_reverified": {
+    "Accuracy": 0.8573333333333333,
+    "BalancedAccuracy": 0.7695768072540163,
+    "MacroF1": 0.7141370404885383,
+    "WeightedF1": 0.8599582701918966,
+    "MacroROC_AUC_OVR": 0.9453751090611536,
+    "LogLoss": 0.3302018970432333
+  },
+  "details": "user_model_verification.json",
+  "retrained": false,
+  "kb_rebuilt": false
+}

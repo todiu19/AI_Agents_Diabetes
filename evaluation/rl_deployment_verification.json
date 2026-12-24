@@ -1,0 +1,363 @@
+{
+  "deployed_selector": "Q-learning RoutingPolicy.choose called by Supervisor dispatcher",
+  "policy_sha256": "1ed3325fc9b11bb90db1be55b67054f30cef1e15223ae26a570bba6add4b8f29",
+  "tests_passed": 28,
+  "tests_unit": 27,
+  "streamlit_apptest": true,
+  "ui_checks": [
+    "form action visible in right panel",
+    "confirmation mandatory",
+    "real A03 prediction",
+    "predict-rag dispatch sequence",
+    "explain-rag followup sequence",
+    "new chat resets profile"
+  ],
+  "policy_change_test": "Changing Q-values to prefer open_form actually opens form and makes no prediction",
+  "guards_tested": "Invalid predict request rejected before model call",
+  "training": "offline synthetic multi-step workflow MDP, 11 states / 5 actions, 6000 episodes each of 5 seeds",
+  "live_exploration": false,
+  "online_learning": false,
+  "a03_user_epoch": 17,
+  "a03_checksums_unchanged": true,
+  "a03_retrained": false,
+  "kb_rebuilt": false,
+  "cases": [
+    {
+      "question": "Bệnh tiểu đường là gì?",
+      "actions": [
+        "rag"
+      ],
+      "policy_sha256": "1ed3325fc9b11bb90db1be55b67054f30cef1e15223ae26a570bba6add4b8f29",
+      "rl_decisions": [
+        {
+          "policy": "Q-learning",
+          "state": "knowledge_question",
+          "action": "rag",
+          "action_label": "Truy xuất KG & RAG",
+          "eligible_actions": [
+            "open_form",
+            "rag"
+          ],
+          "masked_actions": [
+            "lookup",
+            "predict",
+            "explain"
+          ],
+          "q_values": {
+            "open_form": -1.0495701690008328,
+            "rag": 2.949999999999999
+          },
+          "q_selected": 2.949999999999999,
+          "q_margin": 3.9995701690008314,
+          "policy_sha256": "1ed3325fc9b11bb90db1be55b67054f30cef1e15223ae26a570bba6add4b8f29",
+          "exploration": false
+        }
+      ],
+      "has_prediction": false,
+      "rag": "replay"
+    },
+    {
+      "question": "Đánh giá nguy cơ mắc bệnh của tôi",
+      "actions": [
+        "open_form"
+      ],
+      "policy_sha256": "1ed3325fc9b11bb90db1be55b67054f30cef1e15223ae26a570bba6add4b8f29",
+      "rl_decisions": [
+        {
+          "policy": "Q-learning",
+          "state": "risk_request",
+          "action": "open_form",
+          "action_label": "Mở form",
+          "eligible_actions": [
+            "open_form",
+            "rag"
+          ],
+          "masked_actions": [
+            "lookup",
+            "predict",
+            "explain"
+          ],
+          "q_values": {
+            "open_form": 2.949999999999999,
+            "rag": -1.0493000920021702
+          },
+          "q_selected": 2.949999999999999,
+          "q_margin": 3.9993000920021693,
+          "policy_sha256": "1ed3325fc9b11bb90db1be55b67054f30cef1e15223ae26a570bba6add4b8f29",
+          "exploration": false
+        }
+      ],
+      "has_prediction": false,
+      "rag": "not_called"
+    },
+    {
+      "question": "Gửi hồ sơ",
+      "actions": [
+        "predict",
+        "rag"
+      ],
+      "policy_sha256": "1ed3325fc9b11bb90db1be55b67054f30cef1e15223ae26a570bba6add4b8f29",
+      "rl_decisions": [
+        {
+          "policy": "Q-learning",
+          "state": "confirmed_input",
+          "action": "predict",
+          "action_label": "Phân loại A03",
+          "eligible_actions": [
+            "open_form",
+            "predict",
+            "rag"
+          ],
+          "masked_actions": [
+            "lookup",
+            "explain"
+          ],
+          "q_values": {
+            "open_form": -1.0389103147757388,
+            "predict": 3.1049999999999978,
+            "rag": -1.0389103147757388
+          },
+          "q_selected": 3.1049999999999978,
+          "q_margin": 4.143910314775736,
+          "policy_sha256": "1ed3325fc9b11bb90db1be55b67054f30cef1e15223ae26a570bba6add4b8f29",
+          "exploration": false
+        },
+        {
+          "policy": "Q-learning",
+          "state": "prediction_ready",
+          "action": "rag",
+          "action_label": "Truy xuất KG & RAG",
+          "eligible_actions": [
+            "open_form",
+            "rag",
+            "explain"
+          ],
+          "masked_actions": [
+            "lookup",
+            "predict"
+          ],
+          "q_values": {
+            "open_form": -1.0499913033508326,
+            "rag": 2.949999999999999,
+            "explain": -1.0499803999435608
+          },
+          "q_selected": 2.949999999999999,
+          "q_margin": 3.99998039994356,
+          "policy_sha256": "1ed3325fc9b11bb90db1be55b67054f30cef1e15223ae26a570bba6add4b8f29",
+          "exploration": false
+        }
+      ],
+      "has_prediction": true,
+      "rag": "replay"
+    },
+    {
+      "question": "Chỉ số nào làm tăng nguy cơ cao?",
+      "actions": [
+        "explain",
+        "rag"
+      ],
+      "policy_sha256": "1ed3325fc9b11bb90db1be55b67054f30cef1e15223ae26a570bba6add4b8f29",
+      "rl_decisions": [
+        {
+          "policy": "Q-learning",
+          "state": "influence_ready",
+          "action": "explain",
+          "action_label": "Giải thích kết quả/model",
+          "eligible_actions": [
+            "open_form",
+            "rag",
+            "explain"
+          ],
+          "masked_actions": [
+            "lookup",
+            "predict"
+          ],
+          "q_values": {
+            "open_form": -1.0389103147757388,
+            "rag": -1.040573767559378,
+            "explain": 3.1049999999999978
+          },
+          "q_selected": 3.1049999999999978,
+          "q_margin": 4.143910314775736,
+          "policy_sha256": "1ed3325fc9b11bb90db1be55b67054f30cef1e15223ae26a570bba6add4b8f29",
+          "exploration": false
+        },
+        {
+          "policy": "Q-learning",
+          "state": "explanation_ready",
+          "action": "rag",
+          "action_label": "Truy xuất KG & RAG",
+          "eligible_actions": [
+            "open_form",
+            "rag"
+          ],
+          "masked_actions": [
+            "lookup",
+            "predict",
+            "explain"
+          ],
+          "q_values": {
+            "open_form": -1.0499999988587185,
+            "rag": 2.949999999999999
+          },
+          "q_selected": 2.949999999999999,
+          "q_margin": 3.9999999988587174,
+          "policy_sha256": "1ed3325fc9b11bb90db1be55b67054f30cef1e15223ae26a570bba6add4b8f29",
+          "exploration": false
+        }
+      ],
+      "has_prediction": false,
+      "rag": "replay"
+    },
+    {
+      "question": "Kết quả này nghĩa là gì?",
+      "actions": [
+        "explain",
+        "rag"
+      ],
+      "policy_sha256": "1ed3325fc9b11bb90db1be55b67054f30cef1e15223ae26a570bba6add4b8f29",
+      "rl_decisions": [
+        {
+          "policy": "Q-learning",
+          "state": "followup_ready",
+          "action": "explain",
+          "action_label": "Giải thích kết quả/model",
+          "eligible_actions": [
+            "open_form",
+            "rag",
+            "explain"
+          ],
+          "masked_actions": [
+            "lookup",
+            "predict"
+          ],
+          "q_values": {
+            "open_form": -1.0093024923612601,
+            "rag": -1.0478167248271475,
+            "explain": 3.1049999999999978
+          },
+          "q_selected": 3.1049999999999978,
+          "q_margin": 4.114302492361258,
+          "policy_sha256": "1ed3325fc9b11bb90db1be55b67054f30cef1e15223ae26a570bba6add4b8f29",
+          "exploration": false
+        },
+        {
+          "policy": "Q-learning",
+          "state": "explanation_ready",
+          "action": "rag",
+          "action_label": "Truy xuất KG & RAG",
+          "eligible_actions": [
+            "open_form",
+            "rag"
+          ],
+          "masked_actions": [
+            "lookup",
+            "predict",
+            "explain"
+          ],
+          "q_values": {
+            "open_form": -1.0499999988587185,
+            "rag": 2.949999999999999
+          },
+          "q_selected": 2.949999999999999,
+          "q_margin": 3.9999999988587174,
+          "policy_sha256": "1ed3325fc9b11bb90db1be55b67054f30cef1e15223ae26a570bba6add4b8f29",
+          "exploration": false
+        }
+      ],
+      "has_prediction": true,
+      "rag": "replay"
+    },
+    {
+      "question": "Phân loại hồ sơ mẫu số 1",
+      "actions": [
+        "lookup",
+        "predict",
+        "rag"
+      ],
+      "policy_sha256": "1ed3325fc9b11bb90db1be55b67054f30cef1e15223ae26a570bba6add4b8f29",
+      "rl_decisions": [
+        {
+          "policy": "Q-learning",
+          "state": "patient_classify",
+          "action": "lookup",
+          "action_label": "Tra hồ sơ",
+          "eligible_actions": [
+            "open_form",
+            "lookup",
+            "rag"
+          ],
+          "masked_actions": [
+            "predict",
+            "explain"
+          ],
+          "q_values": {
+            "open_form": -1.0419877024254713,
+            "lookup": 3.244499999999997,
+            "rag": -1.0205960507310106
+          },
+          "q_selected": 3.244499999999997,
+          "q_margin": 4.265096050731008,
+          "policy_sha256": "1ed3325fc9b11bb90db1be55b67054f30cef1e15223ae26a570bba6add4b8f29",
+          "exploration": false
+        },
+        {
+          "policy": "Q-learning",
+          "state": "sample_ready",
+          "action": "predict",
+          "action_label": "Phân loại A03",
+          "eligible_actions": [
+            "open_form",
+            "predict",
+            "rag"
+          ],
+          "masked_actions": [
+            "lookup",
+            "explain"
+          ],
+          "q_values": {
+            "open_form": -1.0491765788260825,
+            "predict": 3.1049999999999978,
+            "rag": -1.0499480310708957
+          },
+          "q_selected": 3.1049999999999978,
+          "q_margin": 4.15417657882608,
+          "policy_sha256": "1ed3325fc9b11bb90db1be55b67054f30cef1e15223ae26a570bba6add4b8f29",
+          "exploration": false
+        },
+        {
+          "policy": "Q-learning",
+          "state": "prediction_ready",
+          "action": "rag",
+          "action_label": "Truy xuất KG & RAG",
+          "eligible_actions": [
+            "open_form",
+            "rag",
+            "explain"
+          ],
+          "masked_actions": [
+            "lookup",
+            "predict"
+          ],
+          "q_values": {
+            "open_form": -1.0499913033508326,
+            "rag": 2.949999999999999,
+            "explain": -1.0499803999435608
+          },
+          "q_selected": 2.949999999999999,
+          "q_margin": 3.99998039994356,
+          "policy_sha256": "1ed3325fc9b11bb90db1be55b67054f30cef1e15223ae26a570bba6add4b8f29",
+          "exploration": false
+        }
+      ],
+      "has_prediction": true,
+      "rag": "replay"
+    }
+  ],
+  "integration_tools": "Real user A03 checkpoint; sample lookup and RAG replay; no live Neo4j/Qwen test for this routing change",
+  "limitations": [
+    "Intent extraction remains keyword/parser based.",
+    "Rewards are human-designed workflow goals, not clinical outcomes or real feedback.",
+    "11/11 simulator states does not prove improved RAG or superiority to rules."
+  ]
+}

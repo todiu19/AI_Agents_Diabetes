@@ -1,0 +1,1017 @@
+[
+  {
+    "format": "workflow-q-v1",
+    "seed": 42,
+    "episodes": 6000,
+    "alpha": 0.15,
+    "gamma": 0.9,
+    "epsilon_training": "max(0.05, 0.8 * 0.999**episode)",
+    "states": [
+      "knowledge_question",
+      "risk_request",
+      "needs_prediction",
+      "patient_lookup",
+      "patient_classify",
+      "sample_ready",
+      "confirmed_input",
+      "influence_ready",
+      "followup_ready",
+      "prediction_ready",
+      "explanation_ready"
+    ],
+    "actions": [
+      "open_form",
+      "lookup",
+      "predict",
+      "rag",
+      "explain"
+    ],
+    "q": [
+      [
+        -1.0495701690008328,
+        0.0,
+        0.0,
+        2.949999999999999,
+        0.0
+      ],
+      [
+        2.949999999999999,
+        0.0,
+        0.0,
+        -1.0493000920021702,
+        0.0
+      ],
+      [
+        2.949999999999999,
+        0.0,
+        0.0,
+        -1.0469781658507231,
+        0.0
+      ],
+      [
+        -1.025006643121359,
+        2.949999999999999,
+        0.0,
+        -1.028755646653155,
+        0.0
+      ],
+      [
+        -1.0419877024254713,
+        3.244499999999997,
+        0.0,
+        -1.0205960507310106,
+        0.0
+      ],
+      [
+        -1.0491765788260825,
+        0.0,
+        3.1049999999999978,
+        -1.0499480310708957,
+        0.0
+      ],
+      [
+        -1.0389103147757388,
+        0.0,
+        3.1049999999999978,
+        -1.0389103147757388,
+        0.0
+      ],
+      [
+        -1.0389103147757388,
+        0.0,
+        0.0,
+        -1.040573767559378,
+        3.1049999999999978
+      ],
+      [
+        -1.0093024923612601,
+        0.0,
+        0.0,
+        -1.0478167248271475,
+        3.1049999999999978
+      ],
+      [
+        -1.0499913033508326,
+        0.0,
+        0.0,
+        2.949999999999999,
+        -1.0499803999435608
+      ],
+      [
+        -1.0499999988587185,
+        0.0,
+        0.0,
+        2.949999999999999,
+        0.0
+      ]
+    ],
+    "reward": {
+      "successful_terminal": 2.95,
+      "successful_step": 0.45,
+      "wrong_task": -1.05,
+      "prerequisite_violation": -5.0
+    },
+    "training_mean_return_last_100": 2.895499999999999,
+    "scope": "Offline synthetic multi-step workflow MDP; not patient outcomes, not a learned medical policy.",
+    "deployment": "Supervisor selects greedy eligible action from this Q-table; no online exploration or learning.",
+    "completed_simulator_states": 11,
+    "total_simulator_states": 11,
+    "greedy_simulator_rollouts": [
+      {
+        "initial_state": "knowledge_question",
+        "actions": [
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "risk_request",
+        "actions": [
+          "open_form"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "needs_prediction",
+        "actions": [
+          "open_form"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "patient_lookup",
+        "actions": [
+          "lookup"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "patient_classify",
+        "actions": [
+          "lookup",
+          "predict",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "sample_ready",
+        "actions": [
+          "predict",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "confirmed_input",
+        "actions": [
+          "predict",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "influence_ready",
+        "actions": [
+          "explain",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "followup_ready",
+        "actions": [
+          "explain",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "prediction_ready",
+        "actions": [
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "explanation_ready",
+        "actions": [
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      }
+    ]
+  },
+  {
+    "format": "workflow-q-v1",
+    "seed": 11,
+    "episodes": 6000,
+    "alpha": 0.15,
+    "gamma": 0.9,
+    "epsilon_training": "max(0.05, 0.8 * 0.999**episode)",
+    "states": [
+      "knowledge_question",
+      "risk_request",
+      "needs_prediction",
+      "patient_lookup",
+      "patient_classify",
+      "sample_ready",
+      "confirmed_input",
+      "influence_ready",
+      "followup_ready",
+      "prediction_ready",
+      "explanation_ready"
+    ],
+    "actions": [
+      "open_form",
+      "lookup",
+      "predict",
+      "rag",
+      "explain"
+    ],
+    "q": [
+      [
+        -1.049494316471568,
+        0.0,
+        0.0,
+        2.949999999999999,
+        0.0
+      ],
+      [
+        2.949999999999999,
+        0.0,
+        0.0,
+        -1.049031269207156,
+        0.0
+      ],
+      [
+        2.949999999999999,
+        0.0,
+        0.0,
+        -1.0494050782018447,
+        0.0
+      ],
+      [
+        -1.0481442161030754,
+        2.949999999999999,
+        0.0,
+        -1.0205960507310106,
+        0.0
+      ],
+      [
+        -1.0093024923612601,
+        3.244499999999997,
+        0.0,
+        -1.0450794477520424,
+        0.0
+      ],
+      [
+        -1.0484225836876142,
+        0.0,
+        3.1049999999999978,
+        -1.0498378894468636,
+        0.0
+      ],
+      [
+        -1.0346509547069047,
+        0.0,
+        3.1049999999999978,
+        -1.0093024923612601,
+        0.0
+      ],
+      [
+        -1.040573767559378,
+        0.0,
+        0.0,
+        -1.0369533115008691,
+        3.1049999999999978
+      ],
+      [
+        -1.0346509547069047,
+        0.0,
+        0.0,
+        -1.040573767559378,
+        3.1049999999999978
+      ],
+      [
+        -1.0499985446745193,
+        0.0,
+        0.0,
+        2.949999999999999,
+        -1.0499997929919465
+      ],
+      [
+        -1.0499999705548109,
+        0.0,
+        0.0,
+        2.949999999999999,
+        0.0
+      ]
+    ],
+    "reward": {
+      "successful_terminal": 2.95,
+      "successful_step": 0.45,
+      "wrong_task": -1.05,
+      "prerequisite_violation": -5.0
+    },
+    "training_mean_return_last_100": 3.0284999999999997,
+    "scope": "Offline synthetic multi-step workflow MDP; not patient outcomes, not a learned medical policy.",
+    "deployment": "Supervisor selects greedy eligible action from this Q-table; no online exploration or learning.",
+    "completed_simulator_states": 11,
+    "total_simulator_states": 11,
+    "greedy_simulator_rollouts": [
+      {
+        "initial_state": "knowledge_question",
+        "actions": [
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "risk_request",
+        "actions": [
+          "open_form"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "needs_prediction",
+        "actions": [
+          "open_form"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "patient_lookup",
+        "actions": [
+          "lookup"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "patient_classify",
+        "actions": [
+          "lookup",
+          "predict",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "sample_ready",
+        "actions": [
+          "predict",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "confirmed_input",
+        "actions": [
+          "predict",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "influence_ready",
+        "actions": [
+          "explain",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "followup_ready",
+        "actions": [
+          "explain",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "prediction_ready",
+        "actions": [
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "explanation_ready",
+        "actions": [
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      }
+    ]
+  },
+  {
+    "format": "workflow-q-v1",
+    "seed": 22,
+    "episodes": 6000,
+    "alpha": 0.15,
+    "gamma": 0.9,
+    "epsilon_training": "max(0.05, 0.8 * 0.999**episode)",
+    "states": [
+      "knowledge_question",
+      "risk_request",
+      "needs_prediction",
+      "patient_lookup",
+      "patient_classify",
+      "sample_ready",
+      "confirmed_input",
+      "influence_ready",
+      "followup_ready",
+      "prediction_ready",
+      "explanation_ready"
+    ],
+    "actions": [
+      "open_form",
+      "lookup",
+      "predict",
+      "rag",
+      "explain"
+    ],
+    "q": [
+      [
+        -1.049494316471568,
+        0.0,
+        0.0,
+        2.949999999999999,
+        0.0
+      ],
+      [
+        2.949999999999999,
+        0.0,
+        0.0,
+        -1.0478167248271475,
+        0.0
+      ],
+      [
+        2.949999999999999,
+        0.0,
+        0.0,
+        -1.0464449010008507,
+        0.0
+      ],
+      [
+        -1.0419877024254713,
+        2.949999999999999,
+        0.0,
+        -1.025006643121359,
+        0.0
+      ],
+      [
+        -1.044211115002403,
+        3.244499999999997,
+        0.0,
+        -1.0474314409731147,
+        0.0
+      ],
+      [
+        -1.0499153772780718,
+        0.0,
+        3.1049999999999978,
+        -1.049031269207156,
+        0.0
+      ],
+      [
+        -1.045817530589236,
+        0.0,
+        3.1049999999999978,
+        -1.0419877024254713,
+        0.0
+      ],
+      [
+        -1.0431895470616506,
+        0.0,
+        0.0,
+        -1.0464449010008507,
+        3.1049999999999978
+      ],
+      [
+        -1.0205960507310106,
+        0.0,
+        0.0,
+        -1.0389103147757388,
+        3.1049999999999978
+      ],
+      [
+        -1.0499989485273402,
+        0.0,
+        0.0,
+        2.949999999999999,
+        -1.0499937166709767
+      ],
+      [
+        -1.0499999846294272,
+        0.0,
+        0.0,
+        2.949999999999999,
+        0.0
+      ]
+    ],
+    "reward": {
+      "successful_terminal": 2.95,
+      "successful_step": 0.45,
+      "wrong_task": -1.05,
+      "prerequisite_violation": -5.0
+    },
+    "training_mean_return_last_100": 2.9924999999999993,
+    "scope": "Offline synthetic multi-step workflow MDP; not patient outcomes, not a learned medical policy.",
+    "deployment": "Supervisor selects greedy eligible action from this Q-table; no online exploration or learning.",
+    "completed_simulator_states": 11,
+    "total_simulator_states": 11,
+    "greedy_simulator_rollouts": [
+      {
+        "initial_state": "knowledge_question",
+        "actions": [
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "risk_request",
+        "actions": [
+          "open_form"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "needs_prediction",
+        "actions": [
+          "open_form"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "patient_lookup",
+        "actions": [
+          "lookup"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "patient_classify",
+        "actions": [
+          "lookup",
+          "predict",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "sample_ready",
+        "actions": [
+          "predict",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "confirmed_input",
+        "actions": [
+          "predict",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "influence_ready",
+        "actions": [
+          "explain",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "followup_ready",
+        "actions": [
+          "explain",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "prediction_ready",
+        "actions": [
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "explanation_ready",
+        "actions": [
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      }
+    ]
+  },
+  {
+    "format": "workflow-q-v1",
+    "seed": 33,
+    "episodes": 6000,
+    "alpha": 0.15,
+    "gamma": 0.9,
+    "epsilon_training": "max(0.05, 0.8 * 0.999**episode)",
+    "states": [
+      "knowledge_question",
+      "risk_request",
+      "needs_prediction",
+      "patient_lookup",
+      "patient_classify",
+      "sample_ready",
+      "confirmed_input",
+      "influence_ready",
+      "followup_ready",
+      "prediction_ready",
+      "explanation_ready"
+    ],
+    "actions": [
+      "open_form",
+      "lookup",
+      "predict",
+      "rag",
+      "explain"
+    ],
+    "q": [
+      [
+        -1.049031269207156,
+        0.0,
+        0.0,
+        2.949999999999999,
+        0.0
+      ],
+      [
+        2.949999999999999,
+        0.0,
+        0.0,
+        -1.0369533115008691,
+        0.0
+      ],
+      [
+        2.949999999999999,
+        0.0,
+        0.0,
+        -1.044211115002403,
+        0.0
+      ],
+      [
+        -1.045817530589236,
+        2.949999999999999,
+        0.0,
+        -1.0478167248271475,
+        0.0
+      ],
+      [
+        -0.983730905534313,
+        3.244499999999997,
+        0.0,
+        -1.0389103147757388,
+        0.0
+      ],
+      [
+        -1.0499004438565551,
+        0.0,
+        3.1049999999999978,
+        -1.0496894471031015,
+        0.0
+      ],
+      [
+        -1.040573767559378,
+        0.0,
+        3.1049999999999978,
+        -1.045817530589236,
+        0.0
+      ],
+      [
+        -1.0431895470616506,
+        0.0,
+        0.0,
+        -1.0389103147757388,
+        3.1049999999999978
+      ],
+      [
+        -1.0369533115008691,
+        0.0,
+        0.0,
+        -1.0346509547069047,
+        3.1049999999999978
+      ],
+      [
+        -1.0499879631153393,
+        0.0,
+        0.0,
+        2.949999999999999,
+        -1.0499997929919465
+      ],
+      [
+        -1.049999997427839,
+        0.0,
+        0.0,
+        2.949999999999999,
+        0.0
+      ]
+    ],
+    "reward": {
+      "successful_terminal": 2.95,
+      "successful_step": 0.45,
+      "wrong_task": -1.05,
+      "prerequisite_violation": -5.0
+    },
+    "training_mean_return_last_100": 2.943999999999999,
+    "scope": "Offline synthetic multi-step workflow MDP; not patient outcomes, not a learned medical policy.",
+    "deployment": "Supervisor selects greedy eligible action from this Q-table; no online exploration or learning.",
+    "completed_simulator_states": 11,
+    "total_simulator_states": 11,
+    "greedy_simulator_rollouts": [
+      {
+        "initial_state": "knowledge_question",
+        "actions": [
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "risk_request",
+        "actions": [
+          "open_form"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "needs_prediction",
+        "actions": [
+          "open_form"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "patient_lookup",
+        "actions": [
+          "lookup"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "patient_classify",
+        "actions": [
+          "lookup",
+          "predict",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "sample_ready",
+        "actions": [
+          "predict",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "confirmed_input",
+        "actions": [
+          "predict",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "influence_ready",
+        "actions": [
+          "explain",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "followup_ready",
+        "actions": [
+          "explain",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "prediction_ready",
+        "actions": [
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "explanation_ready",
+        "actions": [
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      }
+    ]
+  },
+  {
+    "format": "workflow-q-v1",
+    "seed": 44,
+    "episodes": 6000,
+    "alpha": 0.15,
+    "gamma": 0.9,
+    "epsilon_training": "max(0.05, 0.8 * 0.999**episode)",
+    "states": [
+      "knowledge_question",
+      "risk_request",
+      "needs_prediction",
+      "patient_lookup",
+      "patient_classify",
+      "sample_ready",
+      "confirmed_input",
+      "influence_ready",
+      "followup_ready",
+      "prediction_ready",
+      "explanation_ready"
+    ],
+    "actions": [
+      "open_form",
+      "lookup",
+      "predict",
+      "rag",
+      "explain"
+    ],
+    "q": [
+      [
+        -1.049494316471568,
+        0.0,
+        0.0,
+        2.949999999999999,
+        0.0
+      ],
+      [
+        2.949999999999999,
+        0.0,
+        0.0,
+        -1.049031269207156,
+        0.0
+      ],
+      [
+        2.949999999999999,
+        0.0,
+        0.0,
+        -1.0494050782018447,
+        0.0
+      ],
+      [
+        -1.0431895470616506,
+        2.949999999999999,
+        0.0,
+        -1.031942299655182,
+        0.0
+      ],
+      [
+        -1.0369533115008691,
+        3.244499999999997,
+        0.0,
+        -1.0021205792485413,
+        0.0
+      ],
+      [
+        -1.0497360300376364,
+        0.0,
+        3.1049999999999978,
+        -1.0495701690008328,
+        0.0
+      ],
+      [
+        -1.040573767559378,
+        0.0,
+        3.1049999999999978,
+        -1.028755646653155,
+        0.0
+      ],
+      [
+        -1.0389103147757388,
+        0.0,
+        0.0,
+        -1.031942299655182,
+        3.1049999999999978
+      ],
+      [
+        -1.0419877024254713,
+        0.0,
+        0.0,
+        -1.0389103147757388,
+        3.1049999999999978
+      ],
+      [
+        -1.0499972120535324,
+        0.0,
+        0.0,
+        2.949999999999999,
+        -1.0499998504366814
+      ],
+      [
+        -1.0499993542643529,
+        0.0,
+        0.0,
+        2.949999999999999,
+        0.0
+      ]
+    ],
+    "reward": {
+      "successful_terminal": 2.95,
+      "successful_step": 0.45,
+      "wrong_task": -1.05,
+      "prerequisite_violation": -5.0
+    },
+    "training_mean_return_last_100": 3.171,
+    "scope": "Offline synthetic multi-step workflow MDP; not patient outcomes, not a learned medical policy.",
+    "deployment": "Supervisor selects greedy eligible action from this Q-table; no online exploration or learning.",
+    "completed_simulator_states": 11,
+    "total_simulator_states": 11,
+    "greedy_simulator_rollouts": [
+      {
+        "initial_state": "knowledge_question",
+        "actions": [
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "risk_request",
+        "actions": [
+          "open_form"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "needs_prediction",
+        "actions": [
+          "open_form"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "patient_lookup",
+        "actions": [
+          "lookup"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "patient_classify",
+        "actions": [
+          "lookup",
+          "predict",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "sample_ready",
+        "actions": [
+          "predict",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "confirmed_input",
+        "actions": [
+          "predict",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "influence_ready",
+        "actions": [
+          "explain",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "followup_ready",
+        "actions": [
+          "explain",
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "prediction_ready",
+        "actions": [
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      },
+      {
+        "initial_state": "explanation_ready",
+        "actions": [
+          "rag"
+        ],
+        "completed_simulator_goal": true
+      }
+    ]
+  }
+]
